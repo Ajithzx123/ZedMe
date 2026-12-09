@@ -10,6 +10,7 @@ class Profile extends Table with BaseColumns {
 }
 
 /// A thing to do every day (or `targetDaysPerWeek` days a week).
+@DataClassName('HabitRow')
 class Habits extends Table with BaseColumns {
   TextColumn get title => text()();
 
@@ -37,6 +38,7 @@ class HabitLogs extends Table with BaseColumns {
 
 /// The up-to-three things that matter today.
 @TableIndex(name: 'priorities_day', columns: {#day})
+@DataClassName('PriorityRow')
 class Priorities extends Table with BaseColumns {
   TextColumn get day => text()();
   TextColumn get title => text()();
@@ -57,6 +59,7 @@ class ScheduleTemplates extends Table with BaseColumns {
 
 /// A block of the day. Times are minutes from midnight.
 @TableIndex(name: 'schedule_blocks_template', columns: {#templateId})
+@DataClassName('ScheduleBlockRow')
 class ScheduleBlocks extends Table with BaseColumns {
   TextColumn get templateId => text().references(ScheduleTemplates, #id)();
   IntColumn get startMinute => integer()();
@@ -82,6 +85,7 @@ class DayOverrides extends Table with BaseColumns {
 }
 
 /// The evening check-in. One per day.
+@DataClassName('CheckInRow')
 class CheckIns extends Table with BaseColumns {
   TextColumn get day => text()();
   IntColumn get mood => integer().nullable()();
@@ -101,6 +105,7 @@ class CheckIns extends Table with BaseColumns {
 
 /// Free journal entries (check-ins appear in the timeline separately).
 @TableIndex(name: 'journal_entries_day', columns: {#day})
+@DataClassName('JournalEntryRow')
 class JournalEntries extends Table with BaseColumns {
   TextColumn get day => text()();
 
@@ -112,6 +117,7 @@ class JournalEntries extends Table with BaseColumns {
 /// A body measurement. `value` is in hundredths of the unit (7250 = 72.50 kg),
 /// so no floating point is stored.
 @TableIndex(name: 'measurements_kind_day', columns: {#kind, #day})
+@DataClassName('MeasurementRow')
 class Measurements extends Table with BaseColumns {
   TextColumn get day => text()();
 
