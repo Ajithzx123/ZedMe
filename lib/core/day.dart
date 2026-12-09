@@ -43,3 +43,20 @@ extension ClockDay on Clock {
   DateTime today({int boundaryHour = defaultDayBoundaryHour}) =>
       logicalDay(now(), boundaryHour: boundaryHour);
 }
+
+/// [d] moved by [days] calendar days. Unlike `add(Duration(days: n))` this is
+/// safe across daylight-saving changes.
+DateTime addDays(DateTime d, int days) =>
+    DateTime(d.year, d.month, d.day + days);
+
+/// Monday of the week containing [d].
+DateTime weekStart(DateTime d) =>
+    addDays(dateOnly(d), -(d.weekday - DateTime.monday));
+
+/// Whole calendar days from [a] to [b] (negative if [b] is earlier). Uses UTC
+/// dates so daylight-saving shifts never change the count.
+int daysBetween(DateTime a, DateTime b) => DateTime.utc(
+  b.year,
+  b.month,
+  b.day,
+).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
