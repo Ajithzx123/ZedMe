@@ -1,0 +1,23 @@
+{
+  "2026-12-10": {
+    "done": [true, true, false, true, true, true, false, true, true],
+    "notes": {
+      "Wake-up time": "5:45",
+      "Gym": "Upper body",
+      "Food": "On target",
+      "Mood / energy": "good",
+      "Biggest challenge": "Staying focused",
+      "Tomorrow's improvement": "Leave earlier"
+    }
+  },
+  "2026-12-11": {
+    "done": [false, false, false, false, false, false, false, false, false],
+    "notes": {}
+  },
+  "2026-12-12": {
+    "done": [true, false, false, false, false, false, false, false, true],
+    "notes": { "Wake-up time": "ok I think" }
+  },
+  "not-a-day": { "done": [true], "notes": {} },
+  "2026-12-13": "broken"
+}
