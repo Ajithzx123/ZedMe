@@ -62,7 +62,7 @@ GitHub remote so CI runs, make the first commit.
 
 | # | Task | Acceptance criteria | Status |
 |---|------|---------------------|--------|
-| 1.1 | Schema v1 + large-data seeder | `tool/seed_large.dart` (3 years of synthetic data, from 0.11); `profile`, `settings`, `habits`, `habit_logs`, `priorities`, `schedule_templates`/`schedule_blocks`, `day_overrides`, `check_ins`, `journal_entries` (basic), `measurements`, `audit_log`; indexes per PLAN §5.2; seed from Project 2027 plan | ☐ |
+| 1.1 | Schema v1 + large-data seeder | `tool/seed_large.dart` (3 years of synthetic data, from 0.11); `profile`, `settings`, `habits`, `habit_logs`, `priorities`, `schedule_templates`/`schedule_blocks`, `day_overrides`, `check_ins`, `journal_entries` (basic), `measurements`, `audit_log`; indexes per PLAN §5.2; seed from Project 2027 plan | ✅ Done. Seeder is `lib/data/db/large_seed.dart` (`seedLargeHistory`), exercised by `test/data/schema_seed_test.dart` (UI-path queries < 10 ms on 3 years). `profile` is the only table without a UI-path index (one row). `goals` deferred to Phase 4 |
 | 1.2 | Domain models | Immutable models with value equality for each aggregate; enums `Pillar`, `DayType` | ☐ |
 | 1.3 | Repositories | Habits, Day (priorities/schedule/check-in), Profile, Journal, Body; repository tests on in-memory DB ≥ 90 % | ☐ |
 | 1.4 | Progress use cases | Score, streaks, pillar rates, weekly scorecard; day-boundary (3 AM) handling; ≥ 95 % coverage incl. edge cases (no habits, archived habits, gaps, midnight) | ☐ |
